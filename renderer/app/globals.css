@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Segoe UI', sans-serif;
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-buy: var(--buy);
+  --color-hold: var(--hold);
+  --color-avoid: var(--avoid);
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #f5f6ff;
+  --soft: #cfd0ec;
+  --mute: #9a9cc6;
+  --line: rgb(130 134 214 / 0.16);
+  --page: #080a14;
+  --panel: rgb(17 18 36 / 0.92);
+  --panel-2: rgb(13 14 28 / 0.92);
+  --raised: rgb(120 124 220 / 0.09);
+  --accent: #6d5cff;
+  --accent-soft: #9a8cff;
+  --buy: #22e07f;
+  --hold: #f7cf2e;
+  --avoid: #ff4d5e;
+  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+  --glow: 1;
+  --side-active: linear-gradient(90deg, #4433b8, #2c2478);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink: #14152b;
+  --soft: #3a3c5e;
+  --mute: #62658b;
+  --line: rgb(70 74 140 / 0.16);
+  --page: #eceef8;
+  --panel: #ffffff;
+  --panel-2: #f9f9ff;
+  --raised: rgb(90 84 220 / 0.07);
+  --accent: #5a48e6;
+  --accent-soft: #5544d6;
+  --buy: #07864a;
+  --hold: #916800;
+  --avoid: #cf2439;
+  --shadow: 0 0.4rem 1.2rem rgb(40 44 110 / 0.08);
+  --glow: 0;
+  --side-active: linear-gradient(90deg, #6a59f2, #5646d8);
+}
+
+/* The layout is drawn at 1494 x 976 and scales with the window, so proportions always hold. */
+html {
+  font-size: clamp(11.5px, min(100vw / 93.4, 100vh / 61), 21px);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--soft);
+  background:
+    radial-gradient(60rem 34rem at 8% -10%, rgb(84 70 220 / 0.16), transparent 70%),
+    radial-gradient(50rem 34rem at 100% 110%, rgb(30 80 190 / 0.12), transparent 70%),
+    var(--page);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, var(--panel), var(--panel-2));
+    box-shadow: var(--shadow);
+  }
+  .field {
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--raised);
+    color: var(--ink);
+    padding: 0.55rem 0.8rem;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s;
+    user-select: text;
+  }
+  .field::placeholder {
+    color: var(--mute);
+  }
+  .field:focus {
+    border-color: var(--accent-soft);
+  }
+  select.field option {
+    background: var(--page);
+    color: var(--ink);
+  }
+  .drag {
+    -webkit-app-region: drag;
+  }
+  .drag button,
+  .drag input,
+  .drag form,
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+  .selectable {
+    user-select: text;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 1rem;
+  background: rgb(130 134 214 / 0.28);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+.rise {
+  animation: rise 0.28s ease-out;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+.breathe {
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

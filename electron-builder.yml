@@ -1,0 +1,43 @@
+appId: com.memescanner.desktop
+productName: MemeScanner
+copyright: MemeScanner
+directories:
+  output: release
+  buildResources: build
+# Everything is bundled, so no node_modules are shipped.
+files:
+  - dist-electron/main.js
+  - dist-electron/preload.js
+  - dist-electron/backend.js
+  - renderer/out/**/*
+  - build/icon.png
+  - package.json
+  - '!node_modules/**/*'
+asar: true
+npmRebuild: false
+electronLanguages: [en-US]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+win:
+  target: nsis
+  icon: build/icon.ico
+  executableName: MemeScanner
+nsis:
+  artifactName: MemeScanner Setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: MemeScanner
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  uninstallDisplayName: MemeScanner
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+publish: null
